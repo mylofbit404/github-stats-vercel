@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env
+.env*.local
+*.tsbuildinfo
+coverage/
+artifacts/
+.DS_Store

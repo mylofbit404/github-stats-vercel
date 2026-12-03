@@ -1,0 +1,27 @@
+{
+  "name": "github-stats-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live animated GitHub stats card served as an SVG from a Vercel Function.",
+  "license": "MIT",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "dev": "npx --yes vercel dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "deploy": "npx --yes vercel deploy",
+    "deploy:prod": "npx --yes vercel deploy --prod",
+    "sample": "tsx scripts/render-sample.ts",
+    "screenshot": "node scripts/screenshot.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

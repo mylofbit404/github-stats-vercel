@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub Stats Card</title>
+    <meta
+      name="description"
+      content="Preview and embed a live animated GitHub stats card rendered on demand."
+    >
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    >
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </span>
+        <div>
+          <p class="eyebrow">Live SVG</p>
+          <h1>GitHub Stats Card</h1>
+        </div>
+      </div>
+      <p class="masthead-note">840 x 384 / rendered on request</p>
+    </header>
+
+    <main>
+      <section class="console" aria-labelledby="console-title">
+        <h2 id="console-title" class="section-label">Card source</h2>
+        <form id="card-form" novalidate>
+          <label for="username">GitHub username</label>
+          <div class="field-row">
+            <input
+              id="username"
+              name="username"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="39"
+              aria-describedby="username-help"
+            >
+            <button type="submit" id="load-button">Load card</button>
+          </div>
+          <p id="username-help" class="help">
+            Letters, numbers, or single hyphens. Press Enter to load.
+          </p>
+        </form>
+        <p id="status" class="status" role="status" aria-live="polite">
+          Waiting for a username.
+        </p>
+      </section>
+
+      <section class="stage" aria-labelledby="preview-title">
+        <div class="stage-head">
+          <h2 id="preview-title" class="section-label">Preview</h2>
+          <a id="raw-link" class="raw-link" href="#" target="_blank" rel="noreferrer" hidden>
+            Open raw SVG
+          </a>
+        </div>
+        <div id="card-frame" class="card-frame">
+          <div id="empty-state" class="empty-state">
+            <svg class="empty-grid" viewBox="0 0 180 105" aria-hidden="true">
+              <defs>
+                <pattern id="cell-pattern" width="15" height="15" patternUnits="userSpaceOnUse">
+                  <rect width="12" height="12" rx="2" fill="currentColor"></rect>
+                </pattern>
+              </defs>
+              <rect width="180" height="105" fill="url(#cell-pattern)"></rect>
+            </svg>
+            <p id="empty-title">No card loaded</p>
+            <p id="empty-hint" class="empty-hint">
+              Enter a username above to render the live card.
+            </p>
+          </div>
+          <img
+            id="card-image"
+            width="840"
+            height="384"
+            alt=""
+            decoding="async"
+            hidden
+          >
+        </div>
+      </section>
+
+      <section class="embed" aria-labelledby="embed-title">
+        <div class="embed-head">
+          <h2 id="embed-title" class="section-label">README embed</h2>
+          <button type="button" id="copy-button" disabled>Copy HTML</button>
+        </div>
+        <pre id="embed-code" class="embed-code" tabindex="0"><code>Load a card to generate the embed line.</code></pre>
+        <p id="copy-status" class="help" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Public data from the GitHub API. Runs on Vercel Hobby.</p>
+      <p><a href="/api/health">Health check</a></p>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
